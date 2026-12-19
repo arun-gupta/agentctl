@@ -23,6 +23,7 @@ The following adapters have not been verified end-to-end. The YAML is provided a
 | [opencode](#opencode) | Built-in | `npm install -g opencode-ai` |
 | [kilocode](#kilocode) | Pluggable | `npm install -g @kilocode/cli` |
 | [cursor](#cursor) | Pluggable | `brew install --cask cursor-cli` |
+| [rovo](#rovo) | Pluggable | [Atlassian Rovo CLI](https://community.atlassian.com/forums/discussion/3315222/introducing-rovo-cli-beta) |
 
 **Built-in** adapters are embedded in the binary and work out of the box.  
 **Pluggable** adapters require saving a YAML file to a [config directory](#drop-in-locations) first.
@@ -158,6 +159,19 @@ launch: cursor-agent -p {kickoff}
 resume_cmd: cursor-agent --continue -p {prompt}
 install: brew install --cask cursor-cli
 ```
+
+### rovo
+
+Copy [rovo.yml](../.agentctl/adapters/rovo.yml) to a [drop-in location](#drop-in-locations).
+Install the [standalone Rovo CLI](https://community.atlassian.com/forums/discussion/3315222/introducing-rovo-cli-beta) and sign in with `rovo login`.
+agentctl sets `HOME` to `.agent-home` in the worktree. If Rovo asks you to
+sign in again, use that same `HOME` for `rovo login` before retrying.
+
+The adapter passes the kickoff to `rovo run` as a single argument.
+On resume, `rovo run --restore` selects the latest session in the worktree.
+Use a separate worktree for each task and avoid starting another Rovo session
+there before resuming. The adapter keeps Rovo's permission settings, so
+unattended tasks may stop if a tool needs approval.
 
 ---
 
