@@ -1,0 +1,7 @@
+binary: rovo
+prompt: "--"
+session: ""  # Rovo creates its own session ID.
+launch: rovo run -- {kickoff}
+resume_cmd: rovo run --restore -- {prompt}
+session_type: directory
+install: https://community.atlassian.com/forums/discussion/3315222/introducing-rovo-cli-beta
